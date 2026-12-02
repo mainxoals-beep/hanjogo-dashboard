@@ -1540,14 +1540,14 @@ body.photo-open{overflow:hidden}
 <section class="fnb-page site-view" id="fnbPage" data-site-view="fnb" hidden>
   <div class="page-head"><div class="page-head-row"><h2 class="page-head-title">F&amp;B 소식·채용</h2></div><p class="page-head-desc">외식업 채용·구인구직 정보와 F&amp;B 업계 소식. 매일 아침 업계 기사를 모으고, 마감 전인 채용 공고를 골라 올려요.</p></div>
   <div class="alumni-subnav fnb-tabs" role="tablist" aria-label="F&amp;B 메뉴">
-    <button class="alumni-subnav-btn active" type="button" role="tab" aria-selected="true" data-fnb-tab="news">업계 소식</button>
-    <button class="alumni-subnav-btn" type="button" role="tab" aria-selected="false" data-fnb-tab="jobs">채용 공고</button>
+    <button class="alumni-subnav-btn active" type="button" role="tab" aria-selected="true" data-fnb-tab="jobs">채용 공고</button>
+    <button class="alumni-subnav-btn" type="button" role="tab" aria-selected="false" data-fnb-tab="news">업계 소식</button>
   </div>
-  <div id="fnbNewsPane">
+  <div id="fnbNewsPane" hidden>
     <div class="home-news" id="homeNews" hidden></div>
     <div class="board-list-empty" id="fnbNewsEmpty" hidden>아직 오늘 소식이 없어요.</div>
   </div>
-  <div id="fnbJobsPane" hidden>
+  <div id="fnbJobsPane">
     <div class="board-gate" id="fnbJobsGate"><div class="board-gate-title">채용 공고는 동문 인증 후 볼 수 있어요</div><div class="board-gate-desc">졸업생 DB에 등록된 이메일로 인증하면 바로 볼 수 있습니다.</div><button class="board-gate-btn" type="button" data-site-target="network">동문 이메일 인증하기</button></div>
     <div class="board-list-empty" id="fnbJobsEmpty" hidden>지금 올라온 채용 공고가 없어요.</div>
     <section class="job-feed" id="jobFeed" hidden aria-labelledby="jobFeedTitle">
@@ -4124,7 +4124,7 @@ function renderHomeNews(){
   box.hidden=false;
 }
 // F&B 탭: 업계 소식 / 채용 공고 전환과 홈 바로가기 숫자
-let fnbTab="news",jobFeedCount=null;
+let fnbTab="jobs",jobFeedCount=null;
 function syncFnb(){
   const verified=networkAccessState==="verified";
   document.querySelectorAll("[data-fnb-tab]").forEach(b=>{const on=b.dataset.fnbTab===fnbTab;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});

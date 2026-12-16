@@ -3654,7 +3654,7 @@ const YEAR_END_FORTUNES=[
   "서툰 날이 있어야 능숙한 날도 와요.",
   "잠깐 멈춰도 괜찮아요. 다시 걸으면 돼요.",
   "올해 가장 잘한 일은 포기하지 않은 거예요.",
-  "기대도 괜찮아요. 같은 교복 입던 사람들이 있잖아요.",
+  "기대도 괜찮아요. 당신 곁엔 생각보다 많은 사람이 있어요.",
   "꾸준함은 재능보다 오래가요.",
   "하고 싶었던 일, 새해엔 조금만 해 봐요.",
   "지나고 보면 다 이유가 있었어요.",
@@ -3687,7 +3687,7 @@ function openYearEndFortune(){
   let i;do{i=Math.floor(Math.random()*YEAR_END_FORTUNES.length);}while(i===yeLastFortune&&YEAR_END_FORTUNES.length>1);
   yeLastFortune=i;
   b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
-  f.hidden=true;f.textContent=YEAR_END_FORTUNES[i];void f.offsetWidth;f.hidden=false;
+  f.hidden=true;f.innerHTML=YEAR_END_FORTUNES[i].replace(/([.!?])\s+/g,"$1<br>");void f.offsetWidth;f.hidden=false;
 }
 document.getElementById("yearEndCookie")?.addEventListener("click",openYearEndFortune);
 function fillYearEnd(){

@@ -2248,7 +2248,7 @@ body.photo-open{overflow:hidden}
     <div class="ye-icon" aria-hidden="true" id="yearEndIcon">⛄</div>
     <h2 id="yearEndTitle">올 한 해 수고 많으셨어요</h2>
     <p id="yearEndBody"></p>
-    <button type="button" class="ye-cookie" id="yearEndCookie">🥠 오늘의 한마디 열어 보기</button>
+    <button type="button" class="ye-cookie" id="yearEndCookie">🥠 포춘쿠키 열기</button>
     <p class="ye-fortune" id="yearEndFortune" aria-live="polite" hidden></p>
     <p class="ye-from">한조고 총동문회 드림</p>
     <button type="button" class="tour-btn primary" id="yearEndClose">고마워요</button>
@@ -3616,7 +3616,7 @@ document.getElementById("pwSetForm")?.addEventListener("submit",async e=>{
   st.textContent="저장했어요. 다음부터 로그인 화면의 '비밀번호로 로그인'을 쓰면 돼요.";lsSet(PWP_DONE_KEY,"1");
 });
 // 연말·새해 인사: 2027년 1월 17일까지 사이트에 들어올 때마다(브라우저를 새로 열 때마다) 띄우고,
-// 다섯 가지 인사를 차례로 돌려 보여줍니다. 🥠 버튼을 누르면 좋은 말 50개 중 하나가 무작위로 나와요. 미리보기 ?preview=yearend (누를 때마다 다음 인사)
+// 다섯 가지 인사를 차례로 돌려 보여줍니다. 🥠 포춘쿠키 버튼을 누르면 좋은 말 50개 중 하나가 무작위로 나와요. 미리보기 ?preview=yearend (누를 때마다 다음 인사)
 const YEAR_END_UNTIL="2027-01-17",YEAR_END_IDX_KEY="hanjogo-yearend-idx",YEAR_END_SESSION_KEY="hanjogo-yearend-shown";
 const YEAR_END_MSGS=[
   ["⛄","올 한 해 수고 많으셨어요","바쁜 연말, 다치지 말고<br>감기도 조심하세요.<br>시험 보는 후배들은 잘 보고,<br>운전은 조심, 술은 적당히!<br>내년에 또 반갑게 만나요.","고마워요, 내년에 봐요"],
@@ -3626,61 +3626,61 @@ const YEAR_END_MSGS=[
   ["🎉","새해 복 많이 받으세요","2027년에도 한조고 동문 모두<br>건강하고 하는 일 잘 되길 바라요.<br>올해도 서로 찾고 돕는<br>한 해 만들어 가요.<br>새해에도 자주 만나요!","새해 복 많이 받으세요"]
 ];
 const YEAR_END_FORTUNES=[
-  "서두르지 않아도 괜찮아요. 꾸준한 사람이 결국 멀리 가요.",
+  "당신은 생각보다 더 좋은 사람이에요.",
+  "서두르지 않아도 괜찮아요. 꾸준함이 결국 이겨요.",
   "오늘 하루도 잘 버텼어요. 그거면 충분해요.",
-  "천천히 끓인 국물이 깊듯, 지금의 시간도 그래요.",
-  "완벽하지 않아도 괜찮아요. 마음은 늘 전해지니까요.",
-  "쉬는 것도 일의 일부예요. 오늘은 조금 쉬어 가요.",
   "잘하고 있어요. 생각보다 훨씬요.",
-  "흔들려도 괜찮아요. 뿌리는 그대로 있어요.",
-  "작은 일도 정성스럽게. 그게 결국 실력이 돼요.",
-  "오늘 못 한 건 내일 하면 돼요.",
-  "비교하지 않아도 돼요. 어제보다 한 걸음이면 충분해요.",
-  "실패한 레시피도 결국 내 것이 돼요.",
-  "반죽도 쉬어야 부풀어요. 조금 느슨해도 괜찮아요.",
-  "좋은 맛은 기다림에서 나와요.",
   "누군가는 오늘 당신 덕분에 웃었을 거예요.",
+  "당신이 있어서 다행이라고 생각하는 사람이 있어요.",
+  "완벽하지 않아도 괜찮아요. 마음은 늘 전해지니까요.",
+  "지금의 당신도 충분히 괜찮은 사람이에요.",
+  "흔들려도 괜찮아요. 뿌리는 그대로 있어요.",
   "늦은 게 아니라 나만의 속도로 가는 중이에요.",
-  "처음 칼을 잡던 날의 마음, 아직 거기 있어요.",
-  "힘든 시간도 지나면 깊은 맛이 돼요.",
-  "매일의 작은 반복이 큰 차이를 만들어요.",
-  "나를 아끼는 것도 연습이 필요해요.",
-  "수고했어요. 오늘은 스스로에게 먼저 말해 줘요.",
+  "남의 속도에 맞추지 않아도 괜찮아요.",
+  "비교하지 않아도 돼요. 어제보다 한 걸음이면 충분해요.",
+  "오늘 못 한 건 내일 하면 돼요.",
+  "쉬는 것도 용기예요. 오늘은 조금 쉬어 가요.",
+  "당신의 다정함은 생각보다 멀리 닿아요.",
   "조용히 쌓은 시간은 배신하지 않아요.",
-  "지금 걷는 길이 맞는지, 걸어 보면 알게 돼요.",
-  "따뜻한 한 끼면 대부분의 날은 괜찮아져요.",
+  "수고했어요. 오늘은 스스로에게 먼저 말해 줘요.",
+  "나를 아끼는 것도 연습이 필요해요.",
+  "당신이 애쓴 걸 알아주는 사람이 분명 있어요.",
   "좋은 사람 곁에 좋은 사람이 모여요.",
   "고마운 사람에게 안부 한 줄, 오늘 보내 봐요.",
-  "불 앞에 선 시간만큼 단단해졌어요.",
-  "남의 속도에 맞추지 않아도 괜찮아요.",
   "작게 시작해도 돼요. 시작이 제일 어려우니까요.",
-  "마음이 급할수록 불은 약하게.",
+  "마음이 급할수록 천천히.",
   "좋은 날은 소리 없이 와요. 그러니 기다려 봐요.",
   "모든 날이 좋을 순 없어도, 좋은 날은 꼭 와요.",
-  "오늘의 피곤함도 언젠가 좋은 기억이 돼요.",
   "서툰 날이 있어야 능숙한 날도 와요.",
-  "정성은 티가 나요. 언젠가는 꼭이요.",
   "잠깐 멈춰도 괜찮아요. 다시 걸으면 돼요.",
   "올해 가장 잘한 일은 포기하지 않은 거예요.",
   "기대도 괜찮아요. 같은 교복 입던 사람들이 있잖아요.",
-  "간은 마지막에 보듯, 결과도 끝까지 가 봐야 알아요.",
-  "오늘은 나를 위해 맛있는 걸 먹어요.",
   "꾸준함은 재능보다 오래가요.",
   "하고 싶었던 일, 새해엔 조금만 해 봐요.",
-  "기본을 지키는 사람이 결국 오래 남아요.",
   "지나고 보면 다 이유가 있었어요.",
-  "묵은지처럼, 시간이 지날수록 깊어지는 사람이 돼요.",
   "걱정은 내일의 몫으로 남겨 둬요.",
   "애쓴 만큼 꼭 돌아와요. 조금 늦을 뿐이에요.",
   "마음이 무거운 날엔 숨 한 번 크게.",
-  "같은 꿈을 꾸던 우리, 여전히 같은 편이에요.",
+  "당신이 지나온 길은 생각보다 많이 반짝이고 있어요.",
   "감사한 일 하나만 떠올려 봐요. 금방 따뜻해져요.",
-  "새해의 모든 날이 맛있기를."
+  "당신이 웃으면 주변도 같이 환해져요.",
+  "실수해도 괜찮아요. 그만큼 해 본 거니까요.",
+  "당신의 오늘은 누군가 바라던 내일이었을지 몰라요.",
+  "버티는 것도 충분히 대단한 일이에요.",
+  "내가 나를 믿어 줄 때 가장 큰 힘이 나요.",
+  "당신은 누군가에게 이미 좋은 선배이고, 좋은 친구예요.",
+  "지금 걷는 길이 맞는지, 걸어 보면 알게 돼요.",
+  "괜찮다는 말, 오늘은 나에게 먼저 해 줘요.",
+  "생각보다 많은 사람이 당신을 응원하고 있어요.",
+  "오래 곁에 둔 것들이 결국 나를 지켜 줘요.",
+  "오늘의 피곤함도 언젠가 좋은 기억이 돼요.",
+  "당신이 해 온 모든 날이 지금의 당신을 만들었어요.",
+  "새해엔 당신에게 좋은 일만 가득하길."
 ];
 let yeLastFortune=-1;
 function resetYearEndFortune(){
   const b=document.getElementById("yearEndCookie"),f=document.getElementById("yearEndFortune");
-  if(b)b.textContent="🥠 오늘의 한마디 열어 보기";if(f){f.hidden=true;f.textContent="";}
+  if(b)b.textContent="🥠 포춘쿠키 열기";if(f){f.hidden=true;f.textContent="";}
 }
 function openYearEndFortune(){
   const b=document.getElementById("yearEndCookie"),f=document.getElementById("yearEndFortune");if(!b||!f)return;
@@ -3688,7 +3688,6 @@ function openYearEndFortune(){
   yeLastFortune=i;
   b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
   f.hidden=true;f.textContent=YEAR_END_FORTUNES[i];void f.offsetWidth;f.hidden=false;
-  b.textContent="🥠 하나 더 열어 보기";
 }
 document.getElementById("yearEndCookie")?.addEventListener("click",openYearEndFortune);
 function fillYearEnd(){

@@ -3615,9 +3615,9 @@ document.getElementById("pwSetForm")?.addEventListener("submit",async e=>{
   document.getElementById("pwSetNew").value="";document.getElementById("pwSetNew2").value="";
   st.textContent="저장했어요. 다음부터 로그인 화면의 '비밀번호로 로그인'을 쓰면 돼요.";lsSet(PWP_DONE_KEY,"1");
 });
-// 연말·새해 인사: 2027년 1월 17일까지 사이트에 들어올 때마다(브라우저를 새로 열 때마다) 띄우고,
+// 연말·새해 인사: 2027년 1월 17일까지 페이지를 열거나 새로고침할 때마다 띄우고,
 // 다섯 가지 인사를 차례로 돌려 보여줍니다. 🥠 포춘쿠키 버튼을 누르면 좋은 말 중 하나가 무작위로 나와요. 미리보기 ?preview=yearend (누를 때마다 다음 인사)
-const YEAR_END_UNTIL="2027-01-17",YEAR_END_IDX_KEY="hanjogo-yearend-idx",YEAR_END_SESSION_KEY="hanjogo-yearend-shown";
+const YEAR_END_UNTIL="2027-01-17",YEAR_END_IDX_KEY="hanjogo-yearend-idx";
 const YEAR_END_MSGS=[
   ["⛄","올 한 해 수고 많으셨어요","바쁜 연말, 다치지 말고<br>감기도 조심하세요.<br>시험 보는 후배들은 잘 보고,<br>운전은 조심, 술은 적당히!<br>내년에 또 반갑게 만나요.","고마워요, 내년에 봐요"],
   ["🧣","따뜻하게 챙겨 입으세요","날이 많이 추워졌어요.<br>감기 조심하시고<br>따뜻한 밥 꼭 챙겨 드세요.<br>바쁜 연말, 무리하지 말고<br>쉬어 가며 해요.","네, 따뜻하게 지낼게요"],
@@ -3751,15 +3751,16 @@ function fillYearEnd(){
   document.getElementById("yearEndClose").textContent=m[3];
   resetYearEndFortune();
 }
+let yearEndShownThisLoad=false;
 function openYearEnd(force){
   const d=document.getElementById("yearEnd");if(!d||d.open)return;
   if(!force){
     const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
     const params=new URLSearchParams(location.search);
-    let shown=null;try{shown=sessionStorage.getItem(YEAR_END_SESSION_KEY);}catch(e){}
+    const shown=yearEndShownThisLoad;
     if(today>YEAR_END_UNTIL||shown||window.top!==window||params.has("raffle")||params.has("rafflePreview")||params.has("embedded")||params.has("preview")||params.has("post"))return;
     if(document.querySelector("dialog[open]")||document.body.classList.contains("modal-open"))return;
-    try{sessionStorage.setItem(YEAR_END_SESSION_KEY,"1");}catch(e){}
+    yearEndShownThisLoad=true;
   }
   fillYearEnd();
   overlayOpen("yearEnd",()=>closeYearEnd());try{d.showModal();}catch(e){d.setAttribute("open","");}

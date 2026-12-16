@@ -236,6 +236,13 @@ body.modal-open{overflow:hidden}
 .pw-login summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid #D9CFF0;border-radius:12px;background:#F7F4FD;cursor:pointer;font-size:14px;font-weight:800;color:var(--purple-dark);list-style:none}.pw-login summary::-webkit-details-marker{display:none}
 .inapp-hint{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#FFF6E0;font-size:12.5px;line-height:1.55;color:#7A5A00}
 .idea-btn{display:none;flex-basis:100%;background:#F7F4FD;border-color:#D9CFF0}body.net-verified .idea-btn{display:block}
+#yearEnd{width:min(340px,calc(100% - 40px));padding:0;border:0;border-radius:22px;background:linear-gradient(180deg,#EAF5F6 0%,#fff 46%);color:#292532;box-shadow:0 24px 60px rgba(25,20,35,.3)}#yearEnd::backdrop{background:rgba(25,20,35,.45)}
+.ye-card{padding:26px 22px 20px;text-align:center}
+.ye-icon{font-size:36px;line-height:1}
+.ye-card h2{margin:10px 0 12px;font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.ye-card p{margin:0;font-size:14px;line-height:1.75;color:#3d3a45;word-break:keep-all}
+.ye-from{margin-top:14px!important;font-size:12.5px!important;font-weight:700;color:var(--mute)!important}
+.ye-card .tour-btn{width:100%;margin-top:18px}.ye-card .tour-btn:focus:not(:focus-visible){outline:none}
 #ideaPrompt{width:min(400px,calc(100% - 28px));padding:0;border:1px solid #e8e3ef;border-radius:22px;background:#fff;color:#292532;box-shadow:0 24px 60px rgba(25,20,35,.28)}#ideaPrompt::backdrop{background:rgba(25,20,35,.5)}
 .idea-card{padding:24px 20px 18px}.idea-card h2{margin:0 0 8px;font-size:19px;font-weight:900;text-align:center;color:var(--ink)}
 .idea-card>p{margin:0 0 14px;font-size:13.5px;line-height:1.6;color:var(--sub);text-align:center;word-break:keep-all}
@@ -2229,6 +2236,15 @@ body.photo-open{overflow:hidden}
   </div>
 </dialog>
 
+<dialog id="yearEnd" aria-labelledby="yearEndTitle">
+  <div class="ye-card">
+    <div class="ye-icon" aria-hidden="true">⛄</div>
+    <h2 id="yearEndTitle">올 한 해 수고 많으셨어요</h2>
+    <p>바쁜 연말, 다치지 말고<br>감기도 조심하세요.<br>시험 보는 후배들은 잘 보고,<br>운전은 조심, 술은 적당히!<br>내년에 또 반갑게 만나요.</p>
+    <p class="ye-from">한조고 총동문회 드림</p>
+    <button type="button" class="tour-btn primary" id="yearEndClose">고마워요, 내년에 봐요</button>
+  </div>
+</dialog>
 <dialog id="ideaPrompt" aria-labelledby="ideaPromptTitle">
   <div class="idea-card">
     <h2 id="ideaPromptTitle">💡 이런 기능 있으면 좋겠다!</h2>
@@ -3590,6 +3606,25 @@ document.getElementById("pwSetForm")?.addEventListener("submit",async e=>{
   document.getElementById("pwSetNew").value="";document.getElementById("pwSetNew2").value="";
   st.textContent="저장했어요. 다음부터 로그인 화면의 '비밀번호로 로그인'을 쓰면 돼요.";lsSet(PWP_DONE_KEY,"1");
 });
+// 연말 인사: 2027년 1월 4일까지, 기기마다 한 번만 띄웁니다. 미리보기 ?preview=yearend
+const YEAR_END_KEY="hanjogo-yearend-2026",YEAR_END_UNTIL="2027-01-04";
+function openYearEnd(force){
+  const d=document.getElementById("yearEnd");if(!d||d.open)return;
+  if(!force){
+    const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
+    const params=new URLSearchParams(location.search);
+    if(today>YEAR_END_UNTIL||lsGet(YEAR_END_KEY)||window.top!==window||params.has("raffle")||params.has("rafflePreview")||params.has("embedded")||params.has("preview")||params.has("post"))return;
+    if(document.querySelector("dialog[open]")||document.body.classList.contains("modal-open"))return;
+    lsSet(YEAR_END_KEY,"1");
+  }
+  overlayOpen("yearEnd",()=>closeYearEnd());try{d.showModal();}catch(e){d.setAttribute("open","");}
+}
+function closeYearEnd(){overlayClose("yearEnd");const d=document.getElementById("yearEnd");if(d?.open)d.close();}
+document.getElementById("yearEndClose")?.addEventListener("click",closeYearEnd);
+document.getElementById("yearEnd")?.addEventListener("cancel",e=>{e.preventDefault();closeYearEnd();});
+document.getElementById("yearEnd")?.addEventListener("click",e=>{if(e.target.id==="yearEnd")closeYearEnd();});
+setTimeout(()=>openYearEnd(false),1200);setTimeout(()=>openYearEnd(false),8000);
+if(new URLSearchParams(location.search).get("preview")==="yearend")setTimeout(()=>openYearEnd(true),800);
 // 사이트에 바라는 기능 받기: 인증 동문에게 한 번 띄우고('나중에'는 이틀 뒤, 최대 2번), 홈 버튼으로 언제든 열 수 있어요.
 const IDEA_SENT_KEY="hanjogo-idea-sent",IDEA_LATER_KEY="hanjogo-idea-later",IDEA_COUNT_KEY="hanjogo-idea-count";
 let ideaTried=false;

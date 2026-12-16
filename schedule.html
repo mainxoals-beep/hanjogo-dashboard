@@ -242,7 +242,7 @@ body.modal-open{overflow:hidden}
 .ye-card h2{margin:10px 0 12px;font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
 .ye-card p{margin:0;font-size:14px;line-height:1.75;color:#3d3a45;word-break:keep-all}
 .ye-from{margin-top:14px!important;font-size:12.5px!important;font-weight:700;color:var(--mute)!important}
-.ye-card .tour-btn{width:100%;margin-top:18px}.ye-card .tour-btn:focus:not(:focus-visible){outline:none}
+.ye-card .tour-btn{width:100%;margin-top:18px}.ye-card .tour-btn:focus{outline:none;border-color:transparent}
 #ideaPrompt{width:min(400px,calc(100% - 28px));padding:0;border:1px solid #e8e3ef;border-radius:22px;background:#fff;color:#292532;box-shadow:0 24px 60px rgba(25,20,35,.28)}#ideaPrompt::backdrop{background:rgba(25,20,35,.5)}
 .idea-card{padding:24px 20px 18px}.idea-card h2{margin:0 0 8px;font-size:19px;font-weight:900;text-align:center;color:var(--ink)}
 .idea-card>p{margin:0 0 14px;font-size:13.5px;line-height:1.6;color:var(--sub);text-align:center;word-break:keep-all}
@@ -2238,11 +2238,11 @@ body.photo-open{overflow:hidden}
 
 <dialog id="yearEnd" aria-labelledby="yearEndTitle">
   <div class="ye-card">
-    <div class="ye-icon" aria-hidden="true">⛄</div>
+    <div class="ye-icon" aria-hidden="true" id="yearEndIcon">⛄</div>
     <h2 id="yearEndTitle">올 한 해 수고 많으셨어요</h2>
-    <p>바쁜 연말, 다치지 말고<br>감기도 조심하세요.<br>시험 보는 후배들은 잘 보고,<br>운전은 조심, 술은 적당히!<br>내년에 또 반갑게 만나요.</p>
+    <p id="yearEndBody"></p>
     <p class="ye-from">한조고 총동문회 드림</p>
-    <button type="button" class="tour-btn primary" id="yearEndClose">고마워요, 내년에 봐요</button>
+    <button type="button" class="tour-btn primary" id="yearEndClose">고마워요</button>
   </div>
 </dialog>
 <dialog id="ideaPrompt" aria-labelledby="ideaPromptTitle">
@@ -3606,17 +3606,35 @@ document.getElementById("pwSetForm")?.addEventListener("submit",async e=>{
   document.getElementById("pwSetNew").value="";document.getElementById("pwSetNew2").value="";
   st.textContent="저장했어요. 다음부터 로그인 화면의 '비밀번호로 로그인'을 쓰면 돼요.";lsSet(PWP_DONE_KEY,"1");
 });
-// 연말 인사: 2027년 1월 4일까지, 기기마다 한 번만 띄웁니다. 미리보기 ?preview=yearend
-const YEAR_END_KEY="hanjogo-yearend-2026",YEAR_END_UNTIL="2027-01-04";
+// 연말·새해 인사: 2027년 1월 17일까지 사이트에 들어올 때마다(브라우저를 새로 열 때마다) 띄우고,
+// 다섯 가지 인사를 차례로 돌려 보여줍니다. 미리보기 ?preview=yearend (누를 때마다 다음 인사)
+const YEAR_END_UNTIL="2027-01-17",YEAR_END_IDX_KEY="hanjogo-yearend-idx",YEAR_END_SESSION_KEY="hanjogo-yearend-shown";
+const YEAR_END_MSGS=[
+  ["⛄","올 한 해 수고 많으셨어요","바쁜 연말, 다치지 말고<br>감기도 조심하세요.<br>시험 보는 후배들은 잘 보고,<br>운전은 조심, 술은 적당히!<br>내년에 또 반갑게 만나요.","고마워요, 내년에 봐요"],
+  ["🧣","따뜻하게 챙겨 입으세요","날이 많이 추워졌어요.<br>감기 조심하시고<br>따뜻한 밥 꼭 챙겨 드세요.<br>바쁜 연말, 무리하지 말고<br>쉬어 가며 해요.","네, 따뜻하게 지낼게요"],
+  ["🚗","연말엔 안전이 먼저예요","모임 많은 연말,<br>운전은 천천히 조심하고<br>술은 적당히만 마셔요.<br>집에 잘 들어가는 게<br>제일 중요해요.","조심할게요"],
+  ["📚","시험 보는 후배들 파이팅","조리기능사, 학교 시험 준비하는<br>후배들 모두 응원해요.<br>선배들도 다치지 말고<br>건강하게 연말 보내세요.","응원 고마워요"],
+  ["🎉","새해 복 많이 받으세요","2027년에도 한조고 동문 모두<br>건강하고 하는 일 잘 되길 바라요.<br>올해도 서로 찾고 돕는<br>한 해 만들어 가요.<br>새해에도 자주 만나요!","새해 복 많이 받으세요"]
+];
+function fillYearEnd(){
+  const i=(Number(lsGet(YEAR_END_IDX_KEY))||0)%YEAR_END_MSGS.length,m=YEAR_END_MSGS[i];
+  lsSet(YEAR_END_IDX_KEY,String(i+1));
+  document.getElementById("yearEndIcon").textContent=m[0];
+  document.getElementById("yearEndTitle").textContent=m[1];
+  document.getElementById("yearEndBody").innerHTML=m[2];
+  document.getElementById("yearEndClose").textContent=m[3];
+}
 function openYearEnd(force){
   const d=document.getElementById("yearEnd");if(!d||d.open)return;
   if(!force){
     const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date());
     const params=new URLSearchParams(location.search);
-    if(today>YEAR_END_UNTIL||lsGet(YEAR_END_KEY)||window.top!==window||params.has("raffle")||params.has("rafflePreview")||params.has("embedded")||params.has("preview")||params.has("post"))return;
+    let shown=null;try{shown=sessionStorage.getItem(YEAR_END_SESSION_KEY);}catch(e){}
+    if(today>YEAR_END_UNTIL||shown||window.top!==window||params.has("raffle")||params.has("rafflePreview")||params.has("embedded")||params.has("preview")||params.has("post"))return;
     if(document.querySelector("dialog[open]")||document.body.classList.contains("modal-open"))return;
-    lsSet(YEAR_END_KEY,"1");
+    try{sessionStorage.setItem(YEAR_END_SESSION_KEY,"1");}catch(e){}
   }
+  fillYearEnd();
   overlayOpen("yearEnd",()=>closeYearEnd());try{d.showModal();}catch(e){d.setAttribute("open","");}
 }
 function closeYearEnd(){overlayClose("yearEnd");const d=document.getElementById("yearEnd");if(d?.open)d.close();}
@@ -3636,6 +3654,7 @@ function ideaDue(){
   const later=Number(lsGet(IDEA_LATER_KEY))||0;return !(later&&Date.now()-later<2*24*60*60*1000);
 }
 function maybeOpenIdea(){
+  return; // 자동 팝업은 끔(홈의 "바라는 기능 남기기" 버튼으로만 열어요).
   setTimeout(()=>{
     if(!ideaDue()||document.querySelector("dialog[open]")||document.body.classList.contains("modal-open"))return;
     ideaTried=true;lsSet(IDEA_COUNT_KEY,String((Number(lsGet(IDEA_COUNT_KEY))||0)+1));openIdea();

@@ -4444,7 +4444,7 @@ function loadPlaceIds(){
 }
 
 let notifItems=[],notifTimer=null,placeReqs={submissions:[],claims:[]};
-const NOTIF_TEXT={profile:"에서 알려드려요",birthday:"님이 생일을 축하했어요 🎂",mention:"님이 회원님을 태그했어요",answer:"님이 질문에 답변했어요",comment:"님이 글에 댓글을 남겼어요"};
+const NOTIF_TEXT={profile:"에서 알려드려요",news:"에서 새 소식을 알려드려요",birthday:"님이 생일을 축하했어요 🎂",mention:"님이 회원님을 태그했어요",answer:"님이 질문에 답변했어요",comment:"님이 글에 댓글을 남겼어요"};
 async function loadNotifications(){
   if(networkAccessState!=="verified")return;
   try{
